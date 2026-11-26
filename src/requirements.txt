@@ -1,0 +1,6 @@
+cadquery>=2.4
+numpy
+matplotlib
+ezdxf
+openpyxl
+vtk

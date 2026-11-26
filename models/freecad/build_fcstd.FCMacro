@@ -1,0 +1,38 @@
+# -*- coding: utf-8 -*-
+# FreeCAD-макрос: збирає укриття з окремих STEP за assembly_list.csv і зберігає .FCStd
+# Запуск: FreeCAD -> Макроси -> виконати цей файл (він має лежати поруч із текою parts_LT),
+# або з консолі:  freecadcmd build_fcstd.FCMacro
+import os, csv, FreeCAD as App, Part
+HERE=os.environ.get("UKR_DIR") or (os.path.dirname(os.path.abspath(__file__)) if "__file__" in dir() else os.getcwd())
+SIDE=os.environ.get("UKR_SIDE","LT")      # LT — люк зліва, RT — справа
+PARTS=os.environ.get("UKR_PARTS") or os.path.join(HERE,"parts_"+SIDE)
+OUT=os.path.join(HERE,"shelter_hatch_%s.FCStd" % ("left" if SIDE=="LT" else "right"))
+doc=App.newDocument("Shelter")
+grp={}
+rows=list(csv.reader(open(os.path.join(PARTS,"assembly_list.csv"),encoding="utf-8-sig"),delimiter=";"))[1:]
+for r in rows:
+    fn,name,typ,desc,face,nb,mass,dims,tcode,qty,col=r
+    g=grp.get(typ)
+    if g is None:
+        g=doc.addObject("App::DocumentObjectGroup","G_%d"%len(grp)); g.Label=typ; grp[typ]=g
+    sh=Part.Shape(); sh.read(os.path.join(PARTS,fn))
+    o=doc.addObject("Part::Feature",name); o.Shape=sh; o.Label=name
+    for prop,val,doc_ in (("Description",desc,"Опис"),("TypeCode",tcode,"Код типу"),("MassKg",mass,"Маса, кг")):
+        o.addProperty("App::PropertyString",prop,"Shelter",doc_); setattr(o,prop,str(val))
+    g.addObject(o)
+    if App.GuiUp:
+        o.ViewObject.ShapeColor=tuple(float(x) for x in col.split(","))
+        if typ in ("Лист (лазер)","Облицювання","Заповнювач"): o.ViewObject.Transparency=60
+BF=os.path.join(PARTS,"bolts_ref.step")
+if os.path.exists(BF):
+    g=doc.addObject("App::DocumentObjectGroup","G_bolts"); g.Label="Кріплення (болти М10, спрощено)"
+    sh=Part.Shape(); sh.read(BF); o=doc.addObject("Part::Feature","BOLTS_M10"); o.Shape=sh; o.Label="BOLTS_M10_ref"; g.addObject(o)
+    if App.GuiUp: o.ViewObject.ShapeColor=(0.2,0.2,0.22)
+doc.recompute(); doc.saveAs(OUT); print("saved",OUT,len(rows))
+if App.GuiUp:
+    import FreeCADGui as Gui
+    try:
+        Gui.activeDocument().activeView().viewIsometric(); Gui.SendMsgToActiveView("ViewFit")
+    except Exception: pass
+    doc.save()
+    if os.environ.get("UKR_EXIT"): os._exit(0)

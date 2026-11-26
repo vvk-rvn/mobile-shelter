@@ -1,0 +1,6 @@
+*.step  -diff linguist-generated
+*.FCStd binary
+*.dxf   -diff
+*.pdf   binary
+*.xlsx  binary
+*.png   binary
