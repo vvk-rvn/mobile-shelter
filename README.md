@@ -119,6 +119,7 @@
 - доопрацювання документації.
 
 Способи підтримки:
+- Банка monobank: [send.monobank.ua/jar/7KGmbBwakz](https://send.monobank.ua/jar/7KGmbBwakz)
 - Patreon: [patreon.com/VLR888](https://www.patreon.com/VLR888)
 - PayPal: [win_admin@ukr.net](https://www.paypal.com/donate/?business=win_admin%40ukr.net&currency_code=USD)
 
@@ -252,6 +253,7 @@ The model, calculations and documentation are open and free. Donations fund:
 - documentation work.
 
 Ways to support:
+- monobank jar (Ukrainian bank, any card): [send.monobank.ua/jar/7KGmbBwakz](https://send.monobank.ua/jar/7KGmbBwakz)
 - Patreon: [patreon.com/VLR888](https://www.patreon.com/VLR888)
 - PayPal: [win_admin@ukr.net](https://www.paypal.com/donate/?business=win_admin%40ukr.net&currency_code=USD)
 
